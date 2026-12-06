@@ -419,6 +419,35 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
 .work-card .body .arrow-link:hover { color: var(--mauve); font-weight: 600; }
 
 /* ─── client logos marquee ─── */
+/* ─── services list (numbered, NOT card grid) ─── */
+.services-list { border-top: 1px solid var(--ink-line); }
+.services-list .row {
+  display: grid; grid-template-columns: 80px 1fr 1.4fr auto;
+  gap: 32px;
+  padding: 36px 0;
+  align-items: start;
+  border-bottom: 1px solid var(--ink-line);
+  position: relative;
+  transition: padding 0.3s var(--ease), background 0.3s var(--ease);
+}
+.services-list .row:hover { background: var(--paper-soft); padding-left: 16px; padding-right: 16px; }
+.services-list .row .num {
+  font-family: var(--mono); color: var(--ink-dim);
+  font-size: 0.84rem; letter-spacing: 0.06em;
+}
+.services-list .row h3 {
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.services-list .row p { color: var(--ink-soft); margin: 0; max-width: 50ch; }
+.services-list .row .arrow {
+  font-size: 1.4rem; color: var(--ink);
+  transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+}
+.services-list .row:hover .arrow { transform: rotate(-45deg); color: var(--mauve); }
+
 .clients-marquee {
   background: var(--paper-soft);
   border-top: 1px solid var(--ink-line);
