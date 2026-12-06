@@ -59,21 +59,54 @@
     });
   }
 
-    const rightButton = document.querySelector('.right-arrow');
-  const leftButton = document.querySelector('.left-arrow');
-  const mainImage = document.querySelector('.large-focus');
-
-  if (rightButton && leftButton && mainImage) {
-    const images = [
+  const imageGalleries = {
+    requiem: [
       "../../assets/img/RequiemCover.png",
       "../../assets/img/RequiemNoCover.png",
       "../../assets/img/RequiemZoom1.jpg"
-    ];
+    ],
+    "tres-tragos-tristes": [
+      {
+        src: "../../assets/img/TresTragosTristes.jpeg",
+        alt: "Three Hispanic women playing instruments in a plaza, painted in an abstract style."
+      },
+      {
+        src: "../../assets/img/TTT1.jpg",
+        alt: "A woman seated in a colorful plaza, holding two cups."
+      },
+      {
+        src: "../../assets/img/TTT2.jpg",
+        alt: "A woman playing a guitar in front of a church."
+      },
+      {
+        src: "../../assets/img/TTT3.jpg",
+        alt: "A woman playing a wind instrument in a colorful plaza."
+      },
+      {
+        src: "../../assets/img/TresTragosTristesDigital.png",
+        alt: "A digital illustration of three women playing instruments in a colorful plaza."
+      }
+    ]
+  };
+
+  document.querySelectorAll('[data-image-gallery]').forEach((gallery) => {
+    const images = imageGalleries[gallery.dataset.imageGallery];
+    const rightButton = gallery.querySelector('.right-arrow');
+    const leftButton = gallery.querySelector('.left-arrow');
+    const mainImage = gallery.querySelector('.large-focus');
+
+    if (!images) {
+      console.error(`Unknown image gallery: ${gallery.dataset.imageGallery}`);
+      return;
+    }
+    if (!rightButton || !leftButton || !mainImage) return;
 
     let currentIndex = 0;
 
     const updateImage = () => {
-      mainImage.src = images[currentIndex];
+      const image = images[currentIndex];
+      mainImage.src = typeof image === 'string' ? image : image.src;
+      if (typeof image !== 'string') mainImage.alt = image.alt;
     };
 
     rightButton.addEventListener('click', () => {
@@ -85,7 +118,7 @@
       currentIndex = (currentIndex - 1 + images.length) % images.length;
       updateImage();
     });
-  }
+  });
 
   // Year stamp in footer
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
