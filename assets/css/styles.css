@@ -411,6 +411,12 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
   text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-dim);
 }
 .work-card .body h3 { font-size: 1.45rem; line-height: 1.1; }
+.work-card .body .work-disclaimer {
+  max-width: none;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--ink-dim);
+}
 .work-card .body .arrow-link {
   margin-top: auto;
   font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
@@ -653,7 +659,7 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
 }
 
 /* ─── contact page ─── */
-.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; padding: 64px var(--pad-x); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; padding: 4px var(--pad-x) 44px; }
 .contact-info h3 { font-size: 1.3rem; margin-bottom: 14px; }
 .contact-info .office {
   border-top: 1px solid var(--ink-line); padding: 24px 0;
@@ -735,7 +741,7 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
   .values-list .grid { grid-template-columns: 1fr; gap: 24px; }
   .awards-list .row { grid-template-columns: 60px 1fr; gap: 12px; }
   .awards-list .row .desc, .awards-list .row .place { grid-column: 2; }
-  .contact-grid { grid-template-columns: 1fr; gap: 32px; padding: 48px var(--pad-x); }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
   .contact-form { padding: 28px; }
   .contact-form .row { grid-template-columns: 1fr; }
   .manifesto .grid { grid-template-columns: 1fr; }
