@@ -741,6 +741,8 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
   .manifesto .grid { grid-template-columns: 1fr; }
   .cta-band .inner { grid-template-columns: 1fr; gap: 32px; }
   .site-footer .top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .site-footer .top > .col:nth-of-type(2),
+  .site-footer .top > .col:nth-of-type(3) { display: none; }
   .site-footer .bottom { grid-template-columns: 1fr; gap: 8px; }
   .site-footer .bottom > * { text-align: left !important; }
   section { padding: clamp(64px, 12vw, 100px) var(--pad-x); }
