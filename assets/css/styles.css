@@ -386,7 +386,6 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
   aspect-ratio: 4/3; background: var(--paper-soft); overflow: hidden; position: relative;
 }
 .work-card .img-wrap[data-image-gallery="tres-tragos-tristes"] img { object-position: center 10%; }
-.work-card .img-wrap[data-image-gallery="tres-tragos-tristes"] img[src$="TTT1.jpg"] { object-position: center 50%; }
 .work-card.lg .img-wrap { aspect-ratio: 5/6.2; }
 .work-card.lg .img-wrap img.large-focus { object-position: 50% 70%; }
 .work-card.sq .img-wrap { aspect-ratio: 5/5; }

@@ -80,13 +80,13 @@
         src: "../../assets/img/TTT2.jpg",
         alt: "A woman playing an upright bass with a church steeple in the background.",
         panY: true,
-        panInitial: 50
+        panInitial: 10
       },
       {
         src: "../../assets/img/TTT3.jpg",
         alt: "A woman playing a trombone.",
         panY: true,
-        panInitial: 50
+        panInitial: 10
       },
       {
         src: "../../assets/img/TresTragosTristesDigital.png",
@@ -99,11 +99,10 @@
     constructor(element) {
       this.element = element;
       this.image = element.querySelector('img');
-      this.positions = new Map();
       this.dragging = false;
       this.lastY = 0;
-      this.key = '';
       this.initialPosition = 50;
+      this.position = 50;
 
       if (!this.image) return;
 
@@ -122,13 +121,12 @@
         const deltaY = event.clientY - this.lastY;
         this.lastY = event.clientY;
 
-        const position = this.positions.get(this.key) ?? this.initialPosition;
         const nextPosition = Math.min(
           100,
-          Math.max(0, position - (deltaY / this.element.clientHeight) * 100)
+          Math.max(0, this.position - (deltaY / this.element.clientHeight) * 100)
         );
 
-        this.positions.set(this.key, nextPosition);
+        this.position = nextPosition;
         this.image.style.objectPosition = `50% ${nextPosition}%`;
       });
 
@@ -144,15 +142,14 @@
     }
 
     setImage(image) {
-      this.key = typeof image === 'string' ? image : image.src;
       this.initialPosition = typeof image === 'string'
         ? 50
         : Number(image.panInitial ?? 50);
+      this.position = this.initialPosition;
 
       if (typeof image !== 'string' && image.panY) {
         this.element.dataset.panY = 'true';
-        const position = this.positions.get(this.key) ?? this.initialPosition;
-        this.image.style.objectPosition = `50% ${position}%`;
+        this.image.style.objectPosition = `50% ${this.position}%`;
       } else {
         delete this.element.dataset.panY;
         this.element.classList.remove('is-panning');
