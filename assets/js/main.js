@@ -72,15 +72,21 @@
       },
       {
         src: "../../assets/img/TTT1.jpg",
-        alt: "A woman seated in a colorful plaza, holding two cups."
+        alt: "A seated woman playing the bongos.",
+        panY: true,
+        panInitial: 50
       },
       {
         src: "../../assets/img/TTT2.jpg",
-        alt: "A woman playing a guitar in front of a church."
+        alt: "A woman playing an upright bass with a church steeple in the background.",
+        panY: true,
+        panInitial: 50
       },
       {
         src: "../../assets/img/TTT3.jpg",
-        alt: "A woman playing a wind instrument in a colorful plaza."
+        alt: "A woman playing a trombone.",
+        panY: true,
+        panInitial: 50
       },
       {
         src: "../../assets/img/TresTragosTristesDigital.png",
@@ -88,6 +94,72 @@
       }
     ]
   };
+
+  class VerticalImagePan {
+    constructor(element) {
+      this.element = element;
+      this.image = element.querySelector('img');
+      this.positions = new Map();
+      this.dragging = false;
+      this.lastY = 0;
+      this.key = '';
+      this.initialPosition = 50;
+
+      if (!this.image) return;
+
+      element.addEventListener('pointerdown', (event) => {
+        if (!this.element.dataset.panY || event.target.closest('button')) return;
+
+        this.dragging = true;
+        this.lastY = event.clientY;
+        this.element.classList.add('is-panning');
+        this.element.setPointerCapture(event.pointerId);
+      });
+
+      element.addEventListener('pointermove', (event) => {
+        if (!this.dragging) return;
+
+        const deltaY = event.clientY - this.lastY;
+        this.lastY = event.clientY;
+
+        const position = this.positions.get(this.key) ?? this.initialPosition;
+        const nextPosition = Math.min(
+          100,
+          Math.max(0, position - (deltaY / this.element.clientHeight) * 100)
+        );
+
+        this.positions.set(this.key, nextPosition);
+        this.image.style.objectPosition = `50% ${nextPosition}%`;
+      });
+
+      const stopDragging = () => {
+        if (!this.dragging) return;
+        this.dragging = false;
+        this.element.classList.remove('is-panning');
+      };
+
+      element.addEventListener('pointerup', stopDragging);
+      element.addEventListener('pointercancel', stopDragging);
+      element.addEventListener('lostpointercapture', stopDragging);
+    }
+
+    setImage(image) {
+      this.key = typeof image === 'string' ? image : image.src;
+      this.initialPosition = typeof image === 'string'
+        ? 50
+        : Number(image.panInitial ?? 50);
+
+      if (typeof image !== 'string' && image.panY) {
+        this.element.dataset.panY = 'true';
+        const position = this.positions.get(this.key) ?? this.initialPosition;
+        this.image.style.objectPosition = `50% ${position}%`;
+      } else {
+        delete this.element.dataset.panY;
+        this.element.classList.remove('is-panning');
+        this.image.style.removeProperty('object-position');
+      }
+    }
+  }
 
   document.querySelectorAll('[data-image-gallery]').forEach((gallery) => {
     const images = imageGalleries[gallery.dataset.imageGallery];
@@ -102,11 +174,13 @@
     if (!rightButton || !leftButton || !mainImage) return;
 
     let currentIndex = 0;
+    const verticalPan = new VerticalImagePan(gallery);
 
     const updateImage = () => {
       const image = images[currentIndex];
       mainImage.src = typeof image === 'string' ? image : image.src;
       if (typeof image !== 'string') mainImage.alt = image.alt;
+      verticalPan.setImage(image);
     };
 
     rightButton.addEventListener('click', () => {

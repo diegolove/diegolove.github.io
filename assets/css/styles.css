@@ -658,6 +658,22 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
   border-color: transparent var(--paper) transparent transparent;
 }
 
+[data-pan-y="true"] {
+  cursor: grab;
+  touch-action: pan-x;
+  user-select: none;
+}
+
+[data-pan-y="true"].is-panning {
+  cursor: grabbing;
+}
+
+[data-pan-y="true"] img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* ─── contact page ─── */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; padding: 4px var(--pad-x) 44px; }
 .contact-info h3 { font-size: 1.3rem; margin-bottom: 14px; }
