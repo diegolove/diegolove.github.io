@@ -86,6 +86,24 @@
         alt: "A digital version of One True King."
       }
     ],
+    "shy-guys": [
+      {
+        src: "../../assets/img/ShyGuys.jpeg",
+        alt: "Seven cute, round characters with big eyes, in different colors, sitting in a green leafy landscape."
+      },
+      {
+        src: "../../assets/img/ShyGuysWide.jpeg",
+        alt: "A wide view of the Shy Guys painting."
+      },
+      {
+        src: "../../assets/img/ShyGuysZoom1.jpg",
+        alt: "A close-up detail of the left side of the Shy Guys painting."
+      },
+      {
+        src: "../../assets/img/ShyGuysZoom2.jpg",
+        alt: "A close-up detail of the right side of the Shy Guys painting."
+      }
+    ],
     requiem: [
       "../../assets/img/RequiemCover.png",
       "../../assets/img/RequiemNoCover.png",
@@ -190,7 +208,7 @@
     const images = imageGalleries[gallery.dataset.imageGallery];
     const rightButton = gallery.querySelector('.right-arrow');
     const leftButton = gallery.querySelector('.left-arrow');
-    const mainImage = gallery.querySelector('.large-focus');
+    const mainImage = gallery.querySelector('img');
 
     if (!images) {
       console.error(`Unknown image gallery: ${gallery.dataset.imageGallery}`);
@@ -238,6 +256,9 @@
         mainImage.hidden = false;
         mainImage.src = typeof image === 'string' ? image : image.src;
         if (typeof image !== 'string') mainImage.alt = image.alt;
+        if (gallery.dataset.imageGallery === 'shy-guys') {
+          mainImage.classList.toggle('rectangle-focus', currentIndex === 0);
+        }
       }
 
       verticalPan.setImage(image);
