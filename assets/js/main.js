@@ -60,6 +60,18 @@
   }
 
   const imageGalleries = {
+    ralliart: [
+      {
+        src: "../../assets/img/RalliART.png",
+        alt: "A cartoon illustration of the artist's 2025 Mitsubishi Mirage RALLIART."
+      },
+      {
+        type: "video",
+        src: "../../assets/img/RalliaART_Timelapse.mp4",
+        poster: "../../assets/img/RalliART.png",
+        alt: "Timelapse video of the RALLIART drawing."
+      }
+    ],
     requiem: [
       "../../assets/img/RequiemCover.png",
       "../../assets/img/RequiemNoCover.png",
@@ -174,11 +186,46 @@
 
     let currentIndex = 0;
     const verticalPan = new VerticalImagePan(gallery);
+    const hasVideo = images.some((image) =>
+      typeof image !== 'string' && image.type === 'video'
+    );
+    const mainVideo = hasVideo ? document.createElement('video') : null;
+
+    if (mainVideo) {
+      mainVideo.className = 'gallery-video';
+      mainVideo.autoplay = true;
+      mainVideo.muted = true;
+      mainVideo.controls = true;
+      mainVideo.playsInline = true;
+      mainVideo.preload = 'metadata';
+      mainVideo.hidden = true;
+      gallery.insertBefore(mainVideo, mainImage.nextSibling);
+    }
 
     const updateImage = () => {
       const image = images[currentIndex];
-      mainImage.src = typeof image === 'string' ? image : image.src;
-      if (typeof image !== 'string') mainImage.alt = image.alt;
+      const isVideo = typeof image !== 'string' && image.type === 'video';
+
+      if (isVideo && mainVideo) {
+        mainImage.hidden = true;
+        mainVideo.hidden = false;
+        mainVideo.setAttribute('aria-label', image.alt);
+        mainVideo.poster = image.poster || '';
+        mainVideo.src = image.src;
+        mainVideo.load();
+      } else {
+        if (mainVideo && !mainVideo.hidden) {
+          mainVideo.pause();
+          mainVideo.removeAttribute('src');
+          mainVideo.load();
+          mainVideo.hidden = true;
+        }
+
+        mainImage.hidden = false;
+        mainImage.src = typeof image === 'string' ? image : image.src;
+        if (typeof image !== 'string') mainImage.alt = image.alt;
+      }
+
       verticalPan.setImage(image);
     };
 
