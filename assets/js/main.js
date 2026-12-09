@@ -72,6 +72,20 @@
         alt: "Timelapse video of the RALLIART drawing."
       }
     ],
+    "one-true-king": [
+      {
+        src: "../../assets/img/OneTrueKing.jpeg",
+        alt: "A satirical representation of the Passion of the Christ featuring LeBron James carrying a cross."
+      },
+      {
+        src: "../../assets/img/OneTrueKingZoom1.PNG",
+        alt: "A close-up detail of One True King."
+      },
+      {
+        src: "../../assets/img/OneTrueKingDigital.jpg",
+        alt: "A digital version of One True King."
+      }
+    ],
     requiem: [
       "../../assets/img/RequiemCover.png",
       "../../assets/img/RequiemNoCover.png",
