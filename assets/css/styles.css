@@ -390,6 +390,8 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
 .work-card.lg .img-wrap img.large-focus { object-position: 50% 70%; }
 .work-card.lg .img-wrap[data-image-gallery="one-true-king"] img[src$="OneTrueKingZoom1.PNG"] { object-position: center 45%; }
 .work-card.lg .img-wrap[data-image-gallery="one-true-king"] img[src$="OneTrueKingDigital.jpg"] { transform: scale(1.1); }
+.work-card.lg .img-wrap[data-image-gallery="gaby-n-diego"] img[src$="GabyNDiegoZoom1.PNG"] { object-position: center 0%; }
+.work-card.lg .img-wrap[data-image-gallery="gaby-n-diego"] img[src$="GabyNDiegoZoom2.PNG"] { object-position: center 50%; }
 .work-card.rect .img-wrap[data-image-gallery="shy-guys"] img[src$="ShyGuysZoom2.jpg"] { object-position: center 30%; }
 .work-card.sq .img-wrap { aspect-ratio: 5/5; }
 .work-card.sq .img-wrap img.square-focus { transform: scale(1.1); }

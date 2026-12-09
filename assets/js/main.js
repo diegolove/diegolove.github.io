@@ -86,6 +86,20 @@
         alt: "A digital version of One True King."
       }
     ],
+    "gaby-n-diego": [
+      {
+        src: "../../assets/img/GabyNDiego.jpg",
+        alt: "A comic book cover of an embracing couple."
+      },
+      {
+        src: "../../assets/img/GabyNDiegoZoom1.PNG",
+        alt: "A close-up detail of the Gaby N Diego comic book cover."
+      },
+      {
+        src: "../../assets/img/GabyNDiegoZoom2.PNG",
+        alt: "Another close-up detail of the Gaby N Diego comic book cover."
+      }
+    ],
     "shy-guys": [
       {
         src: "../../assets/img/ShyGuys.jpeg",
