@@ -67,7 +67,7 @@
       },
       {
         type: "video",
-        src: "../../assets/img/RalliaART_Timelapse.mp4",
+        src: "../../assets/img/RalliaART_Timelapse.MP4",
         poster: "../../assets/img/RalliART.png",
         alt: "Timelapse video of the RALLIART drawing."
       }
