@@ -60,6 +60,28 @@
   }
 
   const imageGalleries = {
+    fivesr: [
+      {
+        src: "../../assets/img/5-SecondRule.jpg",
+        alt: "A four-panel comic of a baby dropping a cookie and germs waiting five seconds to eat it."
+      },
+      {
+        src: "../../assets/img/5-SecondRulePanel1.JPG",
+        alt: "Panel 1 from 5 Second Rule."
+      },
+      {
+        src: "../../assets/img/5-SecondRulePanel2.JPG",
+        alt: "Panel 2 from 5 Second Rule."
+      },
+      {
+        src: "../../assets/img/5-SecondRulePanel3.JPG",
+        alt: "Panel 3 from 5 Second Rule."
+      },
+      {
+        src: "../../assets/img/5-SecondRulePanel4.JPG",
+        alt: "Panel 4 from 5 Second Rule."
+      }
+    ],
     ralliart: [
       {
         src: "../../assets/img/RalliART.png",
