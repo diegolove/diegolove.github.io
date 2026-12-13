@@ -60,6 +60,24 @@
   }
 
   const imageGalleries = {
+    "bryan-reyna": [
+      {
+        src: "../../assets/img/Reyna.jpg",
+        alt: "A cartoon-style illustration of Bryan Reyna celebrating a goal for Atlético Belgrano, over the original image."
+      },
+      {
+        src: "../../assets/img/ReynaZoom1.jpg",
+        alt: "A close-up detail of the Bryan Reyna illustration."
+      },
+      {
+        src: "../../assets/img/ReynaZoom2.jpg",
+        alt: "A close-up detail of the Bryan Reyna illustration."
+      },
+      {
+        src: "../../assets/img/ReynaZoom3.jpg",
+        alt: "A close-up detail of the Bryan Reyna illustration."
+      }
+    ],
     fivesr: [
       {
         src: "../../assets/img/5-SecondRule.jpg",
