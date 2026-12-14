@@ -60,6 +60,16 @@
   }
 
   const imageGalleries = {
+    "world-cup-2026": [
+      {
+        src: "../../assets/img/WC2026.png",
+        alt: "World Cup 2026 map and bracket artwork."
+      },
+      {
+        src: "../../assets/img/WC2026Back.png",
+        alt: "The back of the World Cup 2026 map and bracket."
+      }
+    ],
     "bryan-reyna": [
       {
         src: "../../assets/img/Reyna.jpg",
