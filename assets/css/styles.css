@@ -751,8 +751,17 @@ section { padding: var(--pad-section) var(--pad-x); position: relative; }
   .header .detail { display: none }
   .hero { min-height: 0; }
   .hero .img-wrap {
+    aspect-ratio: auto;
+    display: flex;
+    justify-content: flex-end;
     margin-left: calc(0px - var(--pad-x));
     margin-right: calc(0px - var(--pad-x));
+  }
+  .hero .img-wrap img {
+    flex: 0 0 150%;
+    width: 150%;
+    max-width: none;
+    height: auto;
   }
   .hero-marquee { margin-top: 80px; }
   .hero-meta { display: flex; justify-content: space-between; }
