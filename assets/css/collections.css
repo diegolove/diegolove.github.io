@@ -24,6 +24,7 @@
 .flipbook {
   position: relative;
   width: 100%;
+  margin-inline: auto;
   aspect-ratio: 0.68;
   perspective: 1600px;
   touch-action: none;
@@ -118,5 +119,15 @@
 @media (prefers-reduced-motion: reduce) {
   .flipbook-sheet {
     transition-duration: 0.01ms;
+  }
+}
+
+@media (min-width: 769px) {
+  .collection-reader {
+    padding-block: clamp(24px, 3vh, 40px) 48px;
+  }
+
+  .flipbook {
+    width: min(100%, 44.2vh, 442px);
   }
 }
