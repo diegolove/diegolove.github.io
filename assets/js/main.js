@@ -284,6 +284,7 @@
     let updateSequence = 0;
     const verticalPan = new VerticalImagePan(gallery);
     const stagedImage = mainImage.cloneNode(false);
+    stagedImage.removeAttribute('loading');
     stagedImage.hidden = true;
     mainImage.after(stagedImage);
     let visibleImage = mainImage;
