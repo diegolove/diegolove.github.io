@@ -124,7 +124,7 @@
     ],
     "one-true-king": [
       {
-        src: "../../assets/img/OneTrueKing.jpeg",
+        src: "../../assets/img/OneTrueKing.webp",
         alt: "A satirical representation of the Passion of the Christ featuring LeBron James carrying a cross."
       },
       {
@@ -152,11 +152,11 @@
     ],
     "shy-guys": [
       {
-        src: "../../assets/img/ShyGuys.jpeg",
+        src: "../../assets/img/ShyGuys.webp",
         alt: "Seven cute, round characters with big eyes, in different colors, sitting in a green leafy landscape."
       },
       {
-        src: "../../assets/img/ShyGuysWide.jpeg",
+        src: "../../assets/img/ShyGuysWide.webp",
         alt: "A wide view of the Shy Guys painting."
       },
       {
