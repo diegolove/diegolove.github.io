@@ -35,6 +35,10 @@
   outline: none;
 }
 
+.flipbook.landscape-flipbook {
+  aspect-ratio: 1.556;
+}
+
 .flipbook .pic-arrow-button {
   opacity: 0.95;
   pointer-events: auto;
@@ -158,5 +162,9 @@
 
   .flipbook {
     width: min(100%, calc(68vh - 32.64px));
+  }
+
+  .flipbook.landscape-flipbook {
+    width: min(100%, 140.517692vh);
   }
 }
