@@ -51,17 +51,14 @@
       pendingIndex = null;
       underlay.hidden = false;
       sheet.hidden = true;
-      sheet.classList.add('is-resetting');
       currentImage.src = pages[currentIndex].src;
       currentImage.alt = pages[currentIndex].alt;
       underlayImage.src = pages[currentIndex].src;
       underlayImage.alt = pages[currentIndex].alt;
       sheet.classList.remove('is-turning-forward', 'is-turning-backward');
-      sheet.classList.remove('is-cover-turn');
-      sheet.style.animation = 'none';
+      sheet.style.removeProperty('animation');
       sheet.style.removeProperty('transform');
       preloadAdjacentPages();
-      window.requestAnimationFrame(() => sheet.classList.remove('is-resetting'));
     };
 
     const turnPage = (direction) => {
@@ -72,7 +69,6 @@
 
       pendingIndex = nextIndex;
       sheet.hidden = false;
-      sheet.classList.remove('is-resetting');
       sheet.style.removeProperty('animation');
       if (direction > 0) {
         underlayImage.src = pages[nextIndex].src;
@@ -90,11 +86,6 @@
       } else {
         sheet.style.removeProperty('transform');
       }
-      sheet.classList.toggle(
-        'is-cover-turn',
-        (currentIndex === 0 && direction > 0) || (nextIndex === 0 && direction < 0)
-      );
-
       window.requestAnimationFrame(() => {
         sheet.classList.add(direction > 0 ? 'is-turning-forward' : 'is-turning-backward');
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -105,9 +96,6 @@
       });
     };
 
-    sheet.addEventListener('transitionend', (event) => {
-      if (event.target === sheet && event.propertyName === 'transform') finishTurn();
-    });
     sheet.addEventListener('animationend', (event) => {
       if (event.target === sheet) finishTurn();
     });
