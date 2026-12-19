@@ -305,14 +305,27 @@
     }
 
     const decodedImages = new Map();
-    images.forEach((image) => {
-      if (typeof image === 'string' || image.type !== 'video') {
-        const src = typeof image === 'string' ? image : image.src;
+    const decodeImage = (src) => {
+      if (!decodedImages.has(src)) {
         const preload = new Image();
         preload.src = src;
         decodedImages.set(src, preload.decode());
       }
-    });
+      return decodedImages.get(src);
+    };
+
+    const preloadAdjacentImages = () => {
+      const nextIndex = (currentIndex + 1) % images.length;
+      const previousIndex = (currentIndex - 1 + images.length) % images.length;
+      const adjacentIndexes = [...new Set([nextIndex, previousIndex])];
+
+      adjacentIndexes.forEach((index) => {
+        const image = images[index];
+        if (typeof image === 'string' || image.type !== 'video') {
+          decodeImage(typeof image === 'string' ? image : image.src);
+        }
+      });
+    };
 
     const updateImage = async () => {
       const sequence = ++updateSequence;
@@ -336,7 +349,7 @@
         }
 
         const src = typeof image === 'string' ? image : image.src;
-        await decodedImages.get(src);
+        await decodeImage(src);
         if (sequence !== updateSequence) return;
 
         const nextImage = visibleImage === mainImage ? stagedImage : mainImage;
@@ -355,7 +368,16 @@
       }
 
       verticalPan.setImage(image);
+      preloadAdjacentImages();
     };
+
+    const currentImageData = images[0];
+    if (typeof currentImageData === 'string' || currentImageData.type !== 'video') {
+      decodeImage(typeof currentImageData === 'string'
+        ? currentImageData
+        : currentImageData.src);
+    }
+    preloadAdjacentImages();
 
     rightButton.addEventListener('click', () => {
       currentIndex = (currentIndex + 1) % images.length;
