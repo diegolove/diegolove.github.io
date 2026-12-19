@@ -172,8 +172,8 @@
       "../../assets/img/RequiemCover.png",
       "../../assets/img/RequiemNoCover.png",
       "../../assets/img/RequiemZoom1.jpg",
-      "../../assets/img/RequiemZoomArm.png",
-      "../../assets/img/RequiemZoomShadow.png"
+      "../../assets/img/RequiemZoomArm.PNG",
+      "../../assets/img/RequiemZoomShadow.PNG"
     ],
     "tres-tragos-tristes": [
       {
