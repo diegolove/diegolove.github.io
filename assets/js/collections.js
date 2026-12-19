@@ -7,9 +7,10 @@
     const currentImage = sheet && sheet.querySelector('img');
     const underlay = flipbook.querySelector('.flipbook-underlay');
     const underlayImage = underlay && underlay.querySelector('img');
-    const status = instance && instance.querySelector('[data-flipbook-status]');
+    const rightButton = flipbook.querySelector('.right-arrow');
+    const leftButton = flipbook.querySelector('.left-arrow');
 
-    if (!dataElement || !sheet || !currentImage || !underlay || !underlayImage || !status) {
+    if (!dataElement || !sheet || !currentImage || !underlay || !underlayImage || !rightButton || !leftButton) {
       console.error('Could not initialize flipbook: required elements are missing.');
       return;
     }
@@ -22,19 +23,14 @@
       return;
     }
 
-    if (!Array.isArray(pages) || pages.length === 0 || pages.some((page) => !page.src || !page.alt || !page.label)) {
-      console.error('Could not initialize flipbook: each page needs a source, alt text, and label.');
+    if (!Array.isArray(pages) || pages.length === 0 || pages.some((page) => !page.src || !page.alt)) {
+      console.error('Could not initialize flipbook: each page needs a source and alt text.');
       return;
     }
 
     let currentIndex = 0;
     let pendingIndex = null;
-    let pointerStartY = null;
     let animationTimer = null;
-
-    const updateStatus = () => {
-      status.textContent = `${pages[currentIndex].label} · ${currentIndex + 1} of ${pages.length}`;
-    };
 
     const preloadAdjacentPages = () => {
       [currentIndex - 1, currentIndex + 1].forEach((index) => {
@@ -53,13 +49,17 @@
 
       currentIndex = pendingIndex;
       pendingIndex = null;
+      underlay.hidden = false;
+      sheet.hidden = true;
       sheet.classList.add('is-resetting');
       currentImage.src = pages[currentIndex].src;
       currentImage.alt = pages[currentIndex].alt;
+      underlayImage.src = pages[currentIndex].src;
+      underlayImage.alt = pages[currentIndex].alt;
       sheet.classList.remove('is-turning-forward', 'is-turning-backward');
-      underlay.hidden = true;
-      underlayImage.removeAttribute('src');
-      updateStatus();
+      sheet.classList.remove('is-cover-turn');
+      sheet.style.animation = 'none';
+      sheet.style.removeProperty('transform');
       preloadAdjacentPages();
       window.requestAnimationFrame(() => sheet.classList.remove('is-resetting'));
     };
@@ -71,10 +71,29 @@
       if (nextIndex < 0 || nextIndex >= pages.length) return;
 
       pendingIndex = nextIndex;
-      underlayImage.src = pages[nextIndex].src;
-      underlayImage.alt = '';
+      sheet.hidden = false;
+      sheet.classList.remove('is-resetting');
+      sheet.style.removeProperty('animation');
+      if (direction > 0) {
+        underlayImage.src = pages[nextIndex].src;
+        underlayImage.alt = '';
+      } else {
+        currentImage.src = pages[nextIndex].src;
+        currentImage.alt = pages[nextIndex].alt;
+        underlayImage.src = pages[currentIndex].src;
+        underlayImage.alt = pages[currentIndex].alt;
+      }
       underlay.hidden = false;
       sheet.classList.remove('is-turning-forward', 'is-turning-backward');
+      if (direction < 0) {
+        sheet.style.transform = 'rotateX(180deg)';
+      } else {
+        sheet.style.removeProperty('transform');
+      }
+      sheet.classList.toggle(
+        'is-cover-turn',
+        (currentIndex === 0 && direction > 0) || (nextIndex === 0 && direction < 0)
+      );
 
       window.requestAnimationFrame(() => {
         sheet.classList.add(direction > 0 ? 'is-turning-forward' : 'is-turning-backward');
@@ -89,33 +108,12 @@
     sheet.addEventListener('transitionend', (event) => {
       if (event.target === sheet && event.propertyName === 'transform') finishTurn();
     });
-
-    flipbook.addEventListener('pointerdown', (event) => {
-      if ((event.pointerType === 'mouse' && event.button !== 0) || pendingIndex !== null) return;
-      pointerStartY = event.clientY;
-      flipbook.classList.add('is-dragging');
-      flipbook.setPointerCapture(event.pointerId);
+    sheet.addEventListener('animationend', (event) => {
+      if (event.target === sheet) finishTurn();
     });
 
-    flipbook.addEventListener('pointerup', (event) => {
-      if (pointerStartY === null) return;
-
-      const deltaY = event.clientY - pointerStartY;
-      const threshold = Math.max(48, flipbook.clientHeight * 0.08);
-      pointerStartY = null;
-      flipbook.classList.remove('is-dragging');
-
-      if (deltaY <= -threshold) turnPage(1);
-      else if (deltaY >= threshold) turnPage(-1);
-    });
-
-    const cancelPointer = () => {
-      pointerStartY = null;
-      flipbook.classList.remove('is-dragging');
-    };
-
-    flipbook.addEventListener('pointercancel', cancelPointer);
-    flipbook.addEventListener('lostpointercapture', cancelPointer);
+    rightButton.addEventListener('click', () => turnPage(1));
+    leftButton.addEventListener('click', () => turnPage(-1));
 
     flipbook.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowUp' || event.key === 'PageDown') {
@@ -129,7 +127,6 @@
 
     currentImage.src = pages[0].src;
     currentImage.alt = pages[0].alt;
-    updateStatus();
     preloadAdjacentPages();
   });
 })();
