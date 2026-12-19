@@ -281,7 +281,12 @@
     if (!rightButton || !leftButton || !mainImage) return;
 
     let currentIndex = 0;
+    let updateSequence = 0;
     const verticalPan = new VerticalImagePan(gallery);
+    const stagedImage = mainImage.cloneNode(false);
+    stagedImage.hidden = true;
+    mainImage.after(stagedImage);
+    let visibleImage = mainImage;
     const hasVideo = images.some((image) =>
       typeof image !== 'string' && image.type === 'video'
     );
@@ -298,12 +303,24 @@
       gallery.insertBefore(mainVideo, mainImage.nextSibling);
     }
 
-    const updateImage = () => {
+    const decodedImages = new Map();
+    images.forEach((image) => {
+      if (typeof image === 'string' || image.type !== 'video') {
+        const src = typeof image === 'string' ? image : image.src;
+        const preload = new Image();
+        preload.src = src;
+        decodedImages.set(src, preload.decode());
+      }
+    });
+
+    const updateImage = async () => {
+      const sequence = ++updateSequence;
       const image = images[currentIndex];
       const isVideo = typeof image !== 'string' && image.type === 'video';
 
       if (isVideo && mainVideo) {
-        mainImage.hidden = true;
+        visibleImage.hidden = true;
+        stagedImage.hidden = true;
         mainVideo.hidden = false;
         mainVideo.setAttribute('aria-label', image.alt);
         mainVideo.poster = image.poster || '';
@@ -317,12 +334,23 @@
           mainVideo.hidden = true;
         }
 
-        mainImage.hidden = false;
-        mainImage.src = typeof image === 'string' ? image : image.src;
-        if (typeof image !== 'string') mainImage.alt = image.alt;
+        const src = typeof image === 'string' ? image : image.src;
+        await decodedImages.get(src);
+        if (sequence !== updateSequence) return;
+
+        const nextImage = visibleImage === mainImage ? stagedImage : mainImage;
+        nextImage.hidden = true;
+        nextImage.src = src;
+        if (typeof image !== 'string') nextImage.alt = image.alt;
         if (gallery.dataset.imageGallery === 'shy-guys') {
-          mainImage.classList.toggle('rectangle-focus', currentIndex === 0);
+          nextImage.classList.toggle('rectangle-focus', currentIndex === 0);
         }
+        await nextImage.decode();
+        if (sequence !== updateSequence) return;
+        visibleImage.hidden = true;
+        nextImage.hidden = false;
+        visibleImage = nextImage;
+        verticalPan.image = visibleImage;
       }
 
       verticalPan.setImage(image);
