@@ -128,7 +128,7 @@
         alt: "A satirical representation of the Passion of the Christ featuring LeBron James carrying a cross."
       },
       {
-        src: "../../assets/img/OneTrueKingZoom1.PNG",
+        src: "../../assets/img/OneTrueKingZoom1.webp",
         alt: "A close-up detail of One True King."
       },
       {
@@ -146,7 +146,7 @@
         alt: "A close-up detail of the Gaby N Diego comic book cover."
       },
       {
-        src: "../../assets/img/GabyNDiegoZoom2.PNG",
+        src: "../../assets/img/GabyNDiegoZoom2.webp",
         alt: "Another close-up detail of the Gaby N Diego comic book cover."
       }
     ],
