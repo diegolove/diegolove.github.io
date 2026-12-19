@@ -127,7 +127,11 @@
     padding-block: clamp(24px, 3vh, 40px) 48px;
   }
 
+  .flipbook-instance {
+    width: 100%;
+  }
+
   .flipbook {
-    width: min(100%, 44.2vh, 442px);
+    width: min(100%, calc(68vh - 32.64px));
   }
 }
